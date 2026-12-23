@@ -17,7 +17,6 @@ let move_right new_current new_state machine =
 	| next :: rest -> {machine with state = new_state; steps = machine.steps+1; tape = {left = new_current :: tape.left; current = next; right = rest}}
 
 
-
 (* Setup definition *)
 let jget key jobj =
 	let open Yojson.Basic.Util in
@@ -29,12 +28,12 @@ let create_transition t_t halts =
 		| Right -> move_right t_t.print t_t.to_state
 		| Left -> move_left t_t.print t_t.to_state
 	) in
-	if not (List.mem t_t.to_state.name halts) then
-		{
+	match List.mem t_t.to_state.name halts with
+	| false -> {
 			debug = t_t;
 			operate = operation
 		}
-	else
+	| true ->
 		{
 			debug = t_t;
 			operate = (fun m -> {(operation m) with stopped = true});

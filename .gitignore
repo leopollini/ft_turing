@@ -1,0 +1,5 @@
+/build/
+/*.cmi
+/*.cmo
+/main
+/test
