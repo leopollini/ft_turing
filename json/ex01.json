@@ -1,0 +1,52 @@
+{
+    "name" : "str_test_1_palindrome",
+    "alphabet": [ "1", "0", "#", ".", "y", "n" ],
+    "blank" : ".",
+    "states" : [ "setup", "find_one_right", "find_zero_right", "clear_one_right", "clear_zero_right", "back_to_start", "fail", "HALT" ],
+    "initial" : "setup",
+    "finals" : [ "HALT" ],
+    "transitions" : {
+        "setup": [
+            { "read" : "0", "to_state": "find_zero_right", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : "1", "to_state": "find_one_right", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : "#", "to_state": "setup", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : ".", "to_state": "HALT", "write": "y", "action": "LEFT", "comment": ""}
+        ],
+        "find_one_right": [
+            { "read" : ".", "to_state": "clear_one_right", "write": ".", "action": "LEFT", "comment": ""},
+            { "read" : "0", "to_state": "find_one_right", "write": "0", "action": "RIGHT", "comment": ""},
+            { "read" : "1", "to_state": "find_one_right", "write": "1", "action": "RIGHT", "comment": ""},
+            { "read" : "#", "to_state": "find_one_right", "write": "#", "action": "RIGHT", "comment": ""}
+        ],
+        "find_zero_right": [
+            { "read" : ".", "to_state": "clear_zero_right", "write": ".", "action": "LEFT", "comment": ""},
+            { "read" : "0", "to_state": "find_zero_right", "write": "0", "action": "RIGHT", "comment": ""},
+            { "read" : "1", "to_state": "find_zero_right", "write": "1", "action": "RIGHT", "comment": ""},
+            { "read" : "#", "to_state": "find_zero_right", "write": "#", "action": "RIGHT", "comment": ""}
+        ],
+        "clear_one_right": [
+            { "read" : "1", "to_state": "back_to_start", "write": "#", "action": "LEFT", "comment": ""},
+            { "read" : "0", "to_state": "fail", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : ".", "to_state": "setup", "write": ".", "action": "RIGHT", "comment": ""},
+            { "read" : "#", "to_state": "clear_one_right", "write": "#", "action": "LEFT", "comment": ""}
+        ],
+        "clear_zero_right": [
+            { "read" : "0", "to_state": "back_to_start", "write": "#", "action": "LEFT", "comment": ""},
+            { "read" : "1", "to_state": "fail", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : ".", "to_state": "setup", "write": ".", "action": "RIGHT", "comment": ""},
+            { "read" : "#", "to_state": "clear_zero_right", "write": "#", "action": "LEFT", "comment": ""}
+        ],
+        "back_to_start": [
+            { "read" : "0", "to_state": "back_to_start", "write": "0", "action": "LEFT", "comment": ""},
+            { "read" : "1", "to_state": "back_to_start", "write": "1", "action": "LEFT", "comment": ""},
+            { "read" : ".", "to_state": "setup", "write": ".", "action": "RIGHT", "comment": ""},
+            { "read" : "#", "to_state": "back_to_start", "write": "#", "action": "LEFT", "comment": ""}   
+        ],
+        "fail": [
+            { "read" : "0", "to_state": "fail", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : "1", "to_state": "fail", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : ".", "to_state": "HALT", "write": "n", "action": "LEFT", "comment": ""},
+            { "read" : "#", "to_state": "fail", "write": "#", "action": "RIGHT", "comment": ""}
+        ]
+    }
+}

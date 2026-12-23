@@ -1,0 +1,32 @@
+{
+    "name" : "str_test_balanced",
+    "alphabet": [ "1", "0", "#", ".", "y", "n" ],
+    "blank" : ".",
+    "states" : [ "clear_one", "clear_zero", "success", "fail", "HALT" ],
+    "initial" : "clear_zero",
+    "finals" : [ "HALT" ],
+    "transitions" : {
+        "clear_zero": [
+            { "read" : "0", "to_state": "clear_one", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : "1", "to_state": "clear_zero", "write": "1", "action": "LEFT", "comment": ""},
+            { "read" : ".", "to_state": "success", "write": ".", "action": "RIGHT", "comment": ""},
+            { "read" : "#", "to_state": "clear_zero", "write": "#", "action": "LEFT", "comment": ""}
+        ],
+        "clear_one": [
+            { "read" : "0", "to_state": "clear_one", "write": "0", "action": "RIGHT", "comment": ""},
+            { "read" : "1", "to_state": "clear_zero", "write": "#", "action": "LEFT", "comment": ""},
+            { "read" : ".", "to_state": "HALT", "write": "n", "action": "LEFT", "comment": ""},
+            { "read" : "#", "to_state": "clear_one", "write": "#", "action": "RIGHT", "comment": ""}
+        ],
+        "success": [
+            { "read" : "#", "to_state": "success", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : "1", "to_state": "fail", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : ".", "to_state": "HALT", "write": "y", "action": "LEFT", "comment": ""}
+        ],
+        "fail": [
+            { "read" : "#", "to_state": "fail", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : "1", "to_state": "fail", "write": "#", "action": "RIGHT", "comment": ""},
+            { "read" : ".", "to_state": "HALT", "write": "n", "action": "LEFT", "comment": ""}
+        ]
+    }
+}

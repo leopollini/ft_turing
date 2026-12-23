@@ -1,0 +1,21 @@
+{
+    "name" : "unary_sum",
+    "alphabet": [ "1", ".", "+", "=" ],
+    "blank" : ".",
+    "states" : [ "scanright", "summand", "eraseleft", "HALT" ],
+    "initial" : "scanright",
+    "finals" : [ "HALT" ],
+    "transitions" : {
+        "scanright": [
+            { "read" : "1", "to_state": "scanright", "write": "1", "action": "RIGHT", "comment": "Keeps reading the left ones"},
+            { "read" : "+", "to_state": "summand", "write": "1", "action": "RIGHT", "comment": ""}
+        ],
+        "summand": [
+            { "read" : "1", "to_state": "summand", "write": "1", "action": "RIGHT", "comment": ""},
+            { "read" : "=", "to_state": "eraseleft", "write": ".", "action": "LEFT", "comment": ""}
+        ],
+        "eraseleft": [
+            { "read" : "1", "to_state": "HALT", "write": ".", "action": "LEFT", "comment": ""}
+        ]
+    }
+}

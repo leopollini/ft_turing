@@ -1,0 +1,34 @@
+{
+    "name" : "binary_counter",
+    "alphabet": [ "1", "0" ],
+    "blank" : "0",
+    "states" : [ "A", "B", "C", "D", "E", "F", "HALT" ],
+    "initial" : "A",
+    "finals" : [ "HALT" ],
+    "transitions" : {
+        "A": [
+            { "read" : "0", "to_state": "B", "write": "1", "action": "RIGHT"},
+            { "read" : "1", "to_state": "A", "write": "1", "action": "RIGHT"}
+        ],
+        "B": [
+            { "read" : "0", "to_state": "C", "write": "0", "action": "LEFT"},
+            { "read" : "1", "to_state": "E", "write": "1", "action": "LEFT"}
+        ],
+        "C": [
+            { "read" : "0", "to_state": "D", "write": "1", "action": "LEFT"},
+            { "read" : "1", "to_state": "C", "write": "1", "action": "LEFT"}
+        ],
+        "D": [
+            { "read" : "0", "to_state": "A", "write": "1", "action": "LEFT"},
+            { "read" : "1", "to_state": "B", "write": "0", "action": "LEFT"}
+        ],
+        "E": [
+            { "read" : "0", "to_state": "F", "write": "1", "action": "LEFT"},
+            { "read" : "1", "to_state": "E", "write": "1", "action": "RIGHT"}
+        ],
+        "F": [
+            { "read" : "0", "to_state": "HALT", "write": "0", "action": "RIGHT"},
+            { "read" : "1", "to_state": "A", "write": "0", "action": "RIGHT"}
+        ]
+    }
+}
